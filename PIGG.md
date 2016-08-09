@@ -59,9 +59,7 @@ Metadata table entries are variable width and may be compressed. To accommodate 
 0       | 4        | dword | Length of possibly-compressed metadata table entry
 4       | variable | bytes | Possibly-compressed metadata table entry
 
-The metadata table entries can have two different formats.
-
-The first version is always uncompressed:
+The metadata table entries can have two different formats. The first version is always uncompressed:
 
  Offset | Size     | Type  | Description
 --------|----------|-------|-------------
