@@ -1,3 +1,4 @@
-# PIGG File Formats
+# Relevant File Formats
 
-The [[PIGG File Format|PIGG]]
+[[The PIGG File Format|PIGG]]
+[[The Texture File Format|Texture]]
