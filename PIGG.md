@@ -72,4 +72,4 @@ If the possibly-compressed and decompressed sizes are equal, then the entry is n
 
 This header is then followed by zlib-compressed data.
 
-After all these tables, the actual files finally follow, each starting at the file offset in the directory entry. If the compressed size is not zero, then the file is zlib-compressed.
+After all these tables, the actual files finally follow, each starting at the file offset given in the directory entry. If the compressed size is not zero, then the file is zlib-compressed.
