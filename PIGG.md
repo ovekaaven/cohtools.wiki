@@ -25,7 +25,7 @@ c       | 4    | dword | Original file timestamp, as UNIX time
 14      | 4    | dword | Unknown, always 0?
 18      | 4    | dword | Index of associated metadata block (>= number of metadata blocks if there's no such block)
 1c      | 10h  | bytes | MD5 hash of original file
-2c      | 4    | dword | Compressed file size
+2c      | 4    | dword | Compressed file size (zero if not compressed)
 
 Next is a filename table header, size ch:
 
@@ -70,4 +70,6 @@ If the possibly-compressed and decompressed sizes are equal, then the entry is n
 0       | 4        | dword | Length of decompressed metadata
 4       | 4        | dword | Length of compressed metadata
 
-followed by zlib-compressed data.
+This header is then followed by zlib-compressed data.
+
+The actual files follow, each starting at the file offset in the directory entry. If the compressed size is not zero, then the file is zlib-compressed.
