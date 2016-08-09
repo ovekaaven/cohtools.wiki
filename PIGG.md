@@ -42,6 +42,8 @@ Each filename is encoded as follows
 0       | 4        | dword | Length of string, including terminating null byte
 4       | variable | bytes | ASCII string, with terminating null byte
 
+## Metadata blocks
+
 Next is a metadata table header, size ch:
 
  Offset | Size | Type  | Description
@@ -57,19 +59,26 @@ Metadata table entries are variable width and may be compressed. To accommodate 
 0       | 4        | dword | Length of possibly-compressed metadata table entry
 4       | variable | bytes | Possibly-compressed metadata table entry
 
-A possibly-compressed metadata entry starts with a header of size 4:
+The metadata table entries can have two different formats.
+
+The first version is always uncompressed:
 
  Offset | Size     | Type  | Description
 --------|----------|-------|-------------
-0       | 4        | dword | Length of decompressed metadata entry (including this field)
+0       | 4        | dword | Length of metadata entry (including this field)
+4       | variable | bytes | Uncompressed metadata
 
-If the possibly-compressed and decompressed sizes are equal, then the entry is not compressed, and the metadata follows. Otherwise, a compression header follows, of size 8:
+This version is in use if the length in this header is equal to the length in the previous header. Otherwise, the second version is in use:
 
  Offset | Size     | Type  | Description
 --------|----------|-------|-------------
-0       | 4        | dword | Length of decompressed metadata
-4       | 4        | dword | Length of compressed metadata
+0       | 4        | dword | Length of metadata entry, excluding this field (but including the next)
+4       | 4        | dword | Equal to previous field
+8       | 4        | dword | Length of uncompressed metadata (zero if not compressed)
+c       | variable | bytes | Compressed or uncompressed metadata
 
-This header is then followed by zlib-compressed data.
+If the uncompressed size is not zero, then the metadata is zlib-compressed.
+
+## Actual files
 
 After all these tables, the actual files finally follow, each starting at the file offset given in the directory entry. If the compressed size is not zero, then the file is zlib-compressed.
