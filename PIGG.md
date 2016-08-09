@@ -1,6 +1,6 @@
 # The PIGG File Format
 
-A PIGG file is a collection of compressed files, much like a Zip file. However, for certain types of files, such as textures and geometry, it also stores an associated metadata block. This metadata block seems to simply be the header portion of the file itself, so it's not essential. It probably exists just to let the game get at the high-level properties of each of its assets without having to decompress the whole thing.
+A PIGG file is a collection of compressed files, much like a Zip file. However, for certain types of files, such as textures and geometry, it also stores an associated metadata block. This metadata block seems to simply be the header portion of the file itself, so it's not essential. It probably exists just to let the game quickly get at the high-level properties of each of its assets without having to decompress the whole thing.
 
 Each PIGG file starts with a file header, size 10h:
 
